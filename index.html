@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollout — a posting scheduler for music releases</title>
+<meta name="description" content="Rollout schedules a music release: it queues clips from your own media library, drafts captions, and posts them to your own TikTok account on a fixed daily timetable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="plate">
+  <div class="wrap">
+    <a class="mark" href="index.html"><span class="dot" aria-hidden="true"></span>Rollout</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#tiktok">TikTok</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <p class="label">Release scheduling tool</p>
+      <h1>A rollout is a sequence. Post it like one.</h1>
+      <p class="lede">Rollout queues clips from your own media library and posts them to your own TikTok
+      account on a fixed daily timetable — release footage in the order you shot it, back catalogue
+      shuffled in between.</p>
+    </div>
+
+    <!-- SIGNATURE: the day as a step row -->
+    <div class="seq" aria-label="Daily posting timetable">
+      <div class="seq-head">
+        <span class="label">Daily timetable</span>
+        <span class="now">6 STEPS / 2 SOURCES</span>
+      </div>
+      <div class="steps">
+        <div class="step" data-src="rollout"><div class="t">07:00</div><div class="s">Rollout</div><div class="led"></div></div>
+        <div class="step" data-src="random"><div class="t">10:00</div><div class="s">Catalogue</div><div class="led"></div></div>
+        <div class="step" data-src="rollout"><div class="t">13:00</div><div class="s">Rollout</div><div class="led"></div></div>
+        <div class="step" data-src="random"><div class="t">16:00</div><div class="s">Catalogue</div><div class="led"></div></div>
+        <div class="step" data-src="rollout"><div class="t">19:00</div><div class="s">Rollout</div><div class="led"></div></div>
+        <div class="step" data-src="random"><div class="t">21:00</div><div class="s">Catalogue</div><div class="led"></div></div>
+      </div>
+      <div class="seq-foot">
+        Rollout steps advance through release footage in order, oldest first, and never repeat.<br>
+        Catalogue steps pull an unposted clip at random from the back catalogue.
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2>Four things, on a timer</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Keeps the release in order</h3>
+          <p>Release footage is cut into clips and posted in sequence. Rollout tracks its own position,
+          so adding new footage extends the queue instead of shuffling it. Nothing repeats, nothing skips.</p>
+        </div>
+        <div class="card">
+          <h3>Fills the gaps from the catalogue</h3>
+          <p>Between release steps, Rollout posts an unposted clip from the back catalogue, picked at
+          random, so the account keeps moving on days with no new footage.</p>
+        </div>
+        <div class="card">
+          <h3>Drafts the caption</h3>
+          <p>Each clip gets a short caption written in the artist's voice, plus hashtags matched to the
+          clip type. Captions are capped at ten words — a caption competes with the video, it doesn't carry it.</p>
+        </div>
+        <div class="card">
+          <h3>Learns what worked</h3>
+          <p>A day after posting, Rollout reads the public view, like, comment and share counts for its own
+          posts and ranks them, so the strongest clips come back around.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tiktok">
+    <div class="wrap">
+      <p class="label">TikTok integration</p>
+      <h2>What Rollout asks TikTok for, and why</h2>
+      <p>Rollout connects to a single TikTok account — the artist's own — through TikTok Login. The artist
+      authorizes the connection themselves and can revoke it at any time in their TikTok settings.</p>
+
+      <table class="scopes">
+        <thead>
+          <tr><th>Scope</th><th>What Rollout does with it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">user.info.basic</td>
+            <td>Confirms which account is connected and shows the artist their own display name before anything is posted.</td>
+          </tr>
+          <tr>
+            <td class="k">video.publish</td>
+            <td>Publishes a scheduled clip to the connected account, with the caption and the privacy level chosen for that post.</td>
+          </tr>
+          <tr>
+            <td class="k">video.upload</td>
+            <td>Sends a clip to the account's drafts instead of publishing, when the artist wants to review it in the TikTok app first.</td>
+          </tr>
+          <tr>
+            <td class="k">video.list</td>
+            <td>Reads the public view, like, comment and share counts of the account's own posts, to rank which clips to repost.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Before every post</h3>
+      <p>Rollout queries the creator's current settings from TikTok and uses them: the privacy levels the
+      account actually allows, and whether comment, duet and stitch are available. It never assumes a
+      setting is available, and it never overrides one the account has turned off.</p>
+
+      <h3>What Rollout stores</h3>
+      <p>An access token and refresh token for the connected account, a record of which clips have been
+      posted, and the public engagement counts of those posts. All of it stays on the artist's own machine.
+      There is no shared server and no third-party account data.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:ChrissOboa@users.noreply.github.com">Contact</a>
+    </nav>
+    <span class="fine">Rollout — operated by Yung Twist</span>
+  </div>
+</footer>
+
+</body>
+</html>
